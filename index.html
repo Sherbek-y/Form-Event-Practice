@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Form System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    form {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .result {
+      background: #e9f7ef;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.8em;
+      margin-top: 5px;
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      background: #ddd;
+      cursor: pointer;
+      border: none;
+      margin-right: 5px;
+    }
+
+    .tab.active {
+      background: #4caf50;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>E-Commerce Customer Portal</h1>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="registration">
+      Product Registration
+    </button>
+    <button class="tab" data-tab="feedback">Product Feedback</button>
+    <button class="tab" data-tab="order">Order Form</button>
+  </div>
+
+  <!-- Product Registration Form -->
+  <div id="registration" class="tab-content active">
+    <h2>Register Your Product</h2>
+    <form id="productRegForm">
+      <div class="form-group">
+        <label for="productName">Product Name:</label>
+        <input type="text" id="productName" required />
+      </div>
+      <div class="form-group">
+        <label for="serialNumber">Serial Number:</label>
+        <input type="text" id="serialNumber" required />
+      </div>
+      <div class="form-group">
+        <label for="purchaseDate">Purchase Date:</label>
+        <input type="date" id="purchaseDate" required />
+      </div>
+      <div class="form-group">
+        <label for="emailAddress">Email Address:</label>
+        <input type="email" id="emailAddress" required />
+      </div>
+      <button type="submit">Register Product</button>
+    </form>
+    <div id="registrationResult" class="result hidden"></div>
+  </div>
+
+  <!-- Product Feedback Form -->
+  <div id="feedback" class="tab-content">
+    <h2>Share Your Feedback</h2>
+    <form id="feedbackForm">
+      <div class="form-group">
+        <label for="customerName">Your Name:</label>
+        <input type="text" id="customerName" />
+        <span class="error" id="nameError"></span>
+      </div>
+      <div class="form-group">
+        <label for="customerEmail">Email:</label>
+        <input type="email" id="customerEmail" />
+        <span class="error" id="emailError"></span>
+      </div>
+      <div class="form-group">
+        <label for="productFeedback">Your Feedback:</label>
+        <textarea id="productFeedback" rows="4"></textarea>
+        <span class="error" id="feedbackError"></span>
+      </div>
+      <button type="submit">Submit Feedback</button>
+    </form>
+    <div id="feedbackResult" class="result hidden"></div>
+  </div>
+
+  <!-- Order Form -->
+  <div id="order" class="tab-content">
+    <h2>Place an Order</h2>
+    <form id="orderForm">
+      <div class="form-group">
+        <label for="orderName">Customer Name:</label>
+        <input type="text" id="orderName" />
+        <span class="error" id="orderNameError"></span>
+      </div>
+      <div class="form-group">
+        <label for="customerPhone">Phone Number:</label>
+        <input
+          type="tel"
+          id="customerPhone"
+          placeholder="Format: 123-456-7890"
+        />
+        <span class="error" id="phoneError"></span>
+      </div>
+      <div class="form-group">
+        <label for="productSelect">Product:</label>
+        <select id="productSelect">
+          <option value="">-- Select a Product --</option>
+          <option value="laptop">Laptop</option>
+          <option value="phone">Smartphone</option>
+          <option value="tablet">Tablet</option>
+        </select>
+        <span class="error" id="productError"></span>
+      </div>
+      <div class="form-group">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" min="1" value="1" />
+        <span class="error" id="quantityError"></span>
+      </div>
+      <button type="submit">Place Order</button>
+    </form>
+    <div id="orderSummary" class="result hidden"></div>
+  </div>
+
+  <script>
+    // Tab functionality
+    const tabs = document.querySelectorAll(".tab");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    const orderForm = document.getElementById("orderForm");
+    const orderSummary = document.getElementById("orderSummary");
+
+    // Form element references
+    const nameInput = document.getElementById("orderName");
+    const phoneInput = document.getElementById("customerPhone");
+    const productInput = document.getElementById("productSelect");
+    const quantityInput = document.getElementById("quantity");
+
+    // Error element references
+    const orderNameError = document.getElementById("orderNameError");
+    const phoneError = document.getElementById("phoneError");
+    const productError = document.getElementById("productError");
+    const quantityError = document.getElementById("quantityError");
+
+    orderForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      // Clear error messages
+      orderNameError.textContent = "";
+      phoneError.textContent = "";
+      productError.textContent = "";
+      quantityError.textContent = "";
+
+      // Reset visual feedback
+      nameInput.style.borderColor = "";
+      phoneInput.style.borderColor = "";
+      productInput.style.borderColor = "";
+      quantityInput.style.borderColor = "";
+
+      let isValid = true;
+
+      if (nameInput.value.trim() === "") {
+        orderNameError.textContent = "Please enter your name";
+        nameInput.style.borderColor = "red";
+        isValid = false;
+      } else {
+        nameInput.style.borderColor = "green";
+      }
+
+      const phone = phoneInput.value;
+      const hyphenCount = phone.split("-").length - 1;
+
+      if (hyphenCount !== 2 || phone.length !== 12) {
+        phoneError.textContent =
+          "Please enter a valid phone number (123-456-7890)";
+        phoneInput.style.borderColor = "red";
+        isValid = false;
+      } else {
+        phoneInput.style.borderColor = "green";
+      }
+
+      if (productInput.value === "") {
+        productError.textContent = "Please select a product";
+        productInput.style.borderColor = "red";
+        isValid = false;
+      } else {
+        productInput.style.borderColor = "green";
+      }
+
+      if (quantityInput.value < 1) {
+        quantityError.textContent = "Quantity must be at least 1";
+        quantityInput.style.borderColor = "red";
+        isValid = false;
+      } else {
+        quantityInput.style.borderColor = "green";
+      }
+
+      if (isValid) {
+        const productName =
+          productInput.options[productInput.selectedIndex].text;
+
+        orderSummary.innerHTML = `
+          <h3>Order Summary</h3>
+          <p><strong>Customer:</strong> ${nameInput.value}</p>
+          <p><strong>Phone:</strong> ${phoneInput.value}</p>
+          <p><strong>Product:</strong> ${productName}</p>
+          <p><strong>Quantity:</strong> ${quantityInput.value}</p>
+          <p>Thank you for your order. Our team will contact you soon.</p>
+        `;
+
+        orderSummary.classList.remove("hidden");
+        orderForm.reset();
+
+        nameInput.style.borderColor = "";
+        phoneInput.style.borderColor = "";
+        productInput.style.borderColor = "";
+        quantityInput.style.borderColor = "";
+      }
+    });
+
+    const feedbackForm = document.getElementById("feedbackForm");
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const feedbackError = document.getElementById("feedbackError");
+    const feedbackResult = document.getElementById("feedbackResult");
+
+    feedbackForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const customerName = document.getElementById("customerName").value;
+      const customerEmail = document.getElementById("customerEmail").value;
+      const productFeedback =
+        document.getElementById("productFeedback").value;
+
+      nameError.textContent = "";
+      emailError.textContent = "";
+      feedbackError.textContent = "";
+
+      let isValid = true;
+
+      if (customerName.trim() === "") {
+        nameError.textContent = "Please enter your name";
+        isValid = false;
+      }
+
+      if (!customerEmail.includes("@")) {
+        emailError.textContent = "Please enter a valid email address";
+        isValid = false;
+      }
+
+      if (productFeedback.length < 10) {
+        feedbackError.textContent =
+          "Feedback must be at least 10 characters long";
+        isValid = false;
+      }
+
+      if (isValid) {
+        feedbackResult.innerHTML = `
+          <h3>Thank You For Your Feedback!</h3>
+          <p>We have received your comments and will review them shortly.</p>
+        `;
+
+        feedbackResult.classList.remove("hidden");
+        feedbackForm.reset();
+      }
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", function () {
+        // Remove active class from all tabs and contents
+        tabs.forEach((t) => t.classList.remove("active"));
+        tabContents.forEach((c) => c.classList.remove("active"));
+
+        // Add active class to current tab and content
+        this.classList.add("active");
+        document.getElementById(this.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Product Registration
+    const productRegForm = document.getElementById("productRegForm");
+    const regResult = document.getElementById("registrationResult");
+
+    productRegForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const productName = document.getElementById("productName").value;
+      const serialNumber = document.getElementById("serialNumber").value;
+      const purchaseDate = document.getElementById("purchaseDate").value;
+      const emailAddress = document.getElementById("emailAddress").value;
+
+      regResult.innerHTML = `
+        <h3>Product Registration Successful!</h3>
+        <p><strong>Product:</strong> ${productName}</p>
+        <p><strong>Serial Number:</strong> ${serialNumber}</p>
+        <p><strong>Purchase Date:</strong> ${purchaseDate}</p>
+        <p><strong>Email Address:</strong> ${emailAddress}</p>
+      `;
+
+      regResult.classList.remove("hidden");
+      productRegForm.reset();
+    });
+  </script>
+</body>
+</html>
+```
